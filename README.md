@@ -149,6 +149,7 @@ find more than one implementation for the same objective but using different alg
       * [Counting Sort](./Algorithms/Sorters/Integer/CountingSorter.cs)
       * [Bucket Sort](./Algorithms/Sorters/Integer/BucketSorter.cs)
       * [Radix Sort](./Algorithms/Sorters/Integer/RadixSorter.cs)
+      * [Pigeonhole Sort](./Algorithms/Sorters/Integer/PigeonholeSorter.cs)
     * [String](./Algorithms/Sorters/String)
       * [MSD Radix Sort](./Algorithms/Sorters/String/MsdRadixStringSorter.cs)
   * [Shufflers](./Algorithms/Shufflers)
