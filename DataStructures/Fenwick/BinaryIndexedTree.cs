@@ -49,13 +49,17 @@ public class BinaryIndexedTree
     /// Updates a node in Binary Index Tree at given index.
     /// The given value 'val' is added to BITree[i] and all of its ancestors in tree.
     /// </summary>
-    /// <param name="index">Given index.</param>
+    /// <param name="index">Zero-based index of the element to update.</param>
     /// <param name="val">Value to be update on.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The index is outside the input array.</exception>
     public void UpdateTree(int index, int val)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, fenwickTree.Length - 1);
+
         var startFrom = index + 1;
 
-        while (startFrom <= fenwickTree.Length)
+        while (startFrom < fenwickTree.Length)
         {
             fenwickTree[startFrom] += val;
             startFrom += startFrom & (-startFrom);
