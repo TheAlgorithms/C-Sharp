@@ -29,6 +29,12 @@ public static class PerfectCubeTests
     [TestCase(1, ExpectedResult = true)]
     [TestCase(8, ExpectedResult = true)]
     [TestCase(9, ExpectedResult = false)]
+    [TestCase(1953125, ExpectedResult = true)]
+    [TestCase(2005142581, ExpectedResult = true)]
+    [TestCase(2146689000, ExpectedResult = true)]
+    [TestCase(-2005142581, ExpectedResult = true)]
+    [TestCase(int.MaxValue, ExpectedResult = false)]
+    [TestCase(int.MinValue, ExpectedResult = false)]
     public static bool IsPerfectCubeBinarySearch_ResultIsCorrect(int number)
     {
         // Act

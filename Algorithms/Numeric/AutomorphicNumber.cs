@@ -33,7 +33,7 @@ public static class AutomorphicNumber
             throw new ArgumentException($"The lower bound must be less than or equal to the upper bound.");
         }
 
-        return Enumerable.Range(lowerBound, upperBound).Where(IsAutomorphic);
+        return Enumerable.Range(lowerBound, upperBound - lowerBound + 1).Where(IsAutomorphic);
     }
 
     /// <summary>
