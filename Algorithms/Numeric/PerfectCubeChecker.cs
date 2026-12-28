@@ -28,22 +28,27 @@ public static class PerfectCubeChecker
     /// <returns>True if is a perfect cube; False otherwise.</returns>
     public static bool IsPerfectCubeBinarySearch(int number)
     {
-        if (number < 0)
+        // Promote to long so int.MinValue can be negated without overflow.
+        long n = number;
+        if (n < 0)
         {
-            number = -number;
+            n = -n;
         }
 
-        int left = 0;
-        int right = number;
+        // 1290 is the largest integer whose cube fits in a 32-bit signed integer
+        // (1290^3 = 2146689000; 1291^3 = 2151685171). Larger candidates cannot equal
+        // any int, and cubing them can overflow even a 64-bit integer.
+        long left = 0;
+        long right = Math.Min(n, 1290);
         while (left <= right)
         {
-            int mid = left + (right - left) / 2;
-            int midCubed = mid * mid * mid;
-            if (midCubed == number)
+            long mid = left + (right - left) / 2;
+            long midCubed = mid * mid * mid;
+            if (midCubed == n)
             {
                 return true;
             }
-            else if (midCubed < number)
+            else if (midCubed < n)
             {
                 left = mid + 1;
             }

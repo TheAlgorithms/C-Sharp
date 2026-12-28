@@ -73,6 +73,20 @@ public class AutomorphicNumberTests
         Assert.That(AutomorphicNumber.GetAutomorphicNumbers(lower, upper), Is.EqualTo(automorphicList));
     }
 
+    [TestCase(300, 400)]
+    public void TestAutomorphicNumberSequenceUpperBoundIsInclusive(int lower, int upper)
+    {
+        List<long> automorphicList = [376];
+        Assert.That(AutomorphicNumber.GetAutomorphicNumbers(lower, upper), Is.EqualTo(automorphicList));
+    }
+
+    [TestCase(376, 376)]
+    public void TestAutomorphicNumberSequenceEqualBoundsAtAutomorphic(int lower, int upper)
+    {
+        List<long> automorphicList = [376];
+        Assert.That(AutomorphicNumber.GetAutomorphicNumbers(lower, upper), Is.EqualTo(automorphicList));
+    }
+
     [TestCase(-1, 1)]
     [TestCase(0, 1)]
     public void TestAutomorphicNumberSequenceInvalidLowerBound(int lower, int upper)
