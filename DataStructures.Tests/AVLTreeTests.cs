@@ -245,6 +245,47 @@ internal class AvlTreeTests
     }
 
     [Test]
+    public void Remove_PredecessorHasLeftChild_KeepsOtherKeys()
+    {
+        var tree = new AvlTree<int>();
+        tree.AddRange([3, 2, 1, 4, 0]);
+
+        tree.Remove(2);
+
+        tree.GetKeysInOrder().Should().Equal(0, 1, 3, 4);
+        tree.Contains(1).Should().BeTrue();
+    }
+
+    [Test]
+    public void AddAndRemove_RandomKeys_SameAsSortedSet()
+    {
+        var random = new Random(1);
+
+        for (var run = 0; run < 200; run++)
+        {
+            var tree = new AvlTree<int>();
+            var expected = new SortedSet<int>();
+
+            for (var i = 0; i < 50; i++)
+            {
+                var key = random.Next(20);
+                if (expected.Add(key))
+                {
+                    tree.Add(key);
+                }
+                else
+                {
+                    expected.Remove(key);
+                    tree.Remove(key);
+                }
+
+                tree.Count.Should().Be(expected.Count);
+                tree.GetKeysInOrder().Should().Equal(expected);
+            }
+        }
+    }
+
+    [Test]
     public void Remove_EmptyTree_ThrowsException()
     {
         var tree = new AvlTree<int>();
