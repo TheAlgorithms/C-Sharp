@@ -325,6 +325,46 @@ public class DijkstraTests
     }
 
     [Test]
+    public void DijkstraTest_StartIsNotFirstVertex_Success()
+    {
+        var graph = new DirectedWeightedGraph<char>(5);
+        var a = graph.AddVertex('A');
+        var b = graph.AddVertex('B');
+        var c = graph.AddVertex('C');
+
+        graph.AddEdge(a, b, 1);
+        graph.AddEdge(b, c, 2);
+        graph.AddEdge(c, a, 4);
+
+        var shortestPathList = DijkstraAlgorithm.GenerateShortestPath(graph, b);
+
+        shortestPathList.Select(x => x.Distance).Should().Equal(6, 0, 2);
+        shortestPathList.Select(x => x.PreviousVertex).Should().Equal(c, b, b);
+    }
+
+    [Test]
+    public void DijkstraTest_OutdatedEntryIsLastInQueue_Success()
+    {
+        var graph = new DirectedWeightedGraph<char>(5);
+        var a = graph.AddVertex('A');
+        var b = graph.AddVertex('B');
+        var c = graph.AddVertex('C');
+        var d = graph.AddVertex('D');
+
+        // The path A -> B -> C replaces A -> C, whose entry stays in the queue. D cannot be reached.
+        graph.AddEdge(a, b, 1);
+        graph.AddEdge(a, c, 5);
+        graph.AddEdge(b, c, 1);
+
+        var shortestPathList = DijkstraAlgorithm.GenerateShortestPath(graph, a);
+
+        shortestPathList.Select(x => x.Distance).Should().Equal(0, 1, 2, double.MaxValue);
+        shortestPathList[2].PreviousVertex.Should().Be(b);
+        shortestPathList[3].Vertex.Should().Be(d);
+        shortestPathList[3].PreviousVertex.Should().BeNull();
+    }
+
+    [Test]
     public void DijkstraMethodTest_ShouldThrow_GraphIsNull()
     {
         var graph = new DirectedWeightedGraph<char>(5);

@@ -24,16 +24,17 @@ public static class DijkstraAlgorithm
 
         var distanceRecord = new PriorityQueue<DistanceModel<T>, double>();
 
-        distanceRecord.Enqueue(distanceArray[0], distanceArray[0].Distance);
+        distanceRecord.Enqueue(distanceArray[startVertex.Index], 0);
 
         while (visitedVertices.Count != distanceArray.Length && distanceRecord.Count != 0)
         {
-            while (visitedVertices.Contains(distanceRecord.Peek().Vertex!))
-            {
-                distanceRecord.Dequeue();
-            }
-
             var minDistance = distanceRecord.Dequeue();
+
+            // A vertex is queued again each time a shorter path to it is found, skip the outdated entries.
+            if (visitedVertices.Contains(minDistance.Vertex!))
+            {
+                continue;
+            }
 
             var currentPath = minDistance.Distance;
 
