@@ -252,7 +252,7 @@ public class FibonacciHeap<T> where T : IComparable
     }
 
     /// <summary>
-    ///     Remove x from the child list of y.
+    ///     Remove x from the child list of y and add it to the root list.
     /// </summary>
     /// <param name="x">A child of y we just decreased the value of.</param>
     /// <param name="y">The now former parent of x.</param>
@@ -266,10 +266,15 @@ public class FibonacciHeap<T> where T : IComparable
         if (y.Degree == 1)
         {
             y.Child = null;
-            MinItem.AddRight(x);
         }
         else if (y.Degree > 1)
         {
+            // y must not keep pointing to a node that is no longer its child
+            if (y.Child == x)
+            {
+                y.Child = x.Right;
+            }
+
             x.Remove();
         }
         else
@@ -277,6 +282,7 @@ public class FibonacciHeap<T> where T : IComparable
             throw new InvalidOperationException("Heap malformed");
         }
 
+        MinItem.AddRight(x);
         y.Degree--;
         x.Mark = false;
         x.Parent = null;

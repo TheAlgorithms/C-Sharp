@@ -34,6 +34,17 @@ internal static class FibonacciHeapTests
         return heap;
     }
 
+    private static List<int> PopAll(FibonacciHeap<int> heap)
+    {
+        var result = new List<int>();
+        while (heap.Count > 0)
+        {
+            result.Add(heap.Pop());
+        }
+
+        return result;
+    }
+
     [Test]
     public static void Push_AddElements_BuildCorrectHeap()
     {
@@ -239,6 +250,62 @@ internal static class FibonacciHeapTests
             Assert.That(currentVal < newVal, Is.True);
 
             currentVal = newVal;
+        }
+    }
+
+    [Test]
+    public static void DecreaseKey_AfterPop_KeepsAllItems()
+    {
+        for (var i = 1; i < 10; i++)
+        {
+            var heap = new FibonacciHeap<int>();
+            var nodes = Enumerable.Range(0, 10).Select(heap.Push).ToList();
+
+            // Removing the minimum moves the other items into trees
+            Assert.That(heap.Pop(), Is.Zero);
+
+            heap.DecreaseKey(nodes[i], -1);
+
+            var expected = Enumerable.Range(1, 9).Where(x => x != i).Prepend(-1);
+            Assert.That(PopAll(heap), Is.EqualTo(expected));
+        }
+    }
+
+    [Test]
+    public static void RandomOperations_SameOrderAsSortedList()
+    {
+        var random = new Random(1);
+
+        for (var round = 0; round < 200; round++)
+        {
+            var heap = new FibonacciHeap<int>();
+            var nodes = new List<FHeapNode<int>>();
+
+            // Keys stay different when they are decreased by 200, so there is only one minimum
+            var keys = new Stack<int>(Enumerable.Range(0, 200).OrderBy(_ => random.Next()));
+
+            for (var step = 0; step < 100; step++)
+            {
+                var operation = random.Next(4);
+
+                if (nodes.Count == 0 || operation < 2)
+                {
+                    nodes.Add(heap.Push(keys.Pop()));
+                }
+                else if (operation == 2)
+                {
+                    var node = nodes[random.Next(nodes.Count)];
+                    heap.DecreaseKey(node, node.Key - 200);
+                }
+                else
+                {
+                    var minimum = nodes.MinBy(x => x.Key)!;
+                    Assert.That(heap.Pop(), Is.EqualTo(minimum.Key));
+                    nodes.Remove(minimum);
+                }
+            }
+
+            Assert.That(PopAll(heap), Is.EqualTo(nodes.Select(x => x.Key).Order()));
         }
     }
 

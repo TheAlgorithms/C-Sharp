@@ -86,11 +86,11 @@ public class FHeapNode<T> where T : IComparable
     public void AddChild(FHeapNode<T> node)
     {
         Degree++;
+        node.Parent = this;
 
         if (Child == null)
         {
             Child = node;
-            Child.Parent = this;
             Child.Left = Child.Right = Child;
 
             return;
