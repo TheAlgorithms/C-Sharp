@@ -406,9 +406,11 @@ public class AvlTree<TKey>
             }
             else
             {
-                var predecessor = GetMax(node.Left!);
-                node.Left = Remove(node.Left!, predecessor.Key);
-                node.Key = predecessor.Key;
+                // Keep the key, not the node: when the predecessor has a left child,
+                // removing the predecessor gives its node the key of that child.
+                var predecessorKey = GetMax(node.Left).Key;
+                node.Left = Remove(node.Left, predecessorKey);
+                node.Key = predecessorKey;
             }
         }
 
